@@ -14,43 +14,31 @@
 
 ### Journal
 
-- A calendar coloured by the number of approaches each day. The brightest colour is 5 approaches, or the month's best day if higher.
-- Monthly stats: number of approaches, success rate and good-open rate.
-- A **Streak** of consecutive days, whose flame changes colour at each tier. It dims while today has no approach yet.
+- Calendar coloured by activity: the more approaches, the brighter.
+- Monthly stats and a daily **Streak**.
 
 <p align="center"><img src="docs/streak.png" width="590" alt="Streak tiers"></p>
 
 ### Approaches
 
-Each approach has a result, a date and notes. A successful one also stores a first name, a number or Instagram handle and a first date.
-
-| Result | Counts as |
-|---|---|
-| Instant date | instant date, success and good open |
-| Success | success and good open |
-| Good open | good open |
-| Rejection | approach only |
-
-**Audio debrief**: import an audio file or record one with the microphone, then play it, seek through it or export it. Deleting a debrief asks for confirmation.
+- Four results: Instant date, Success, Good open, Rejection.
+- Contact, first date and notes.
+- Audio debrief: import or record, then play or export.
 
 <p align="center"><img src="docs/approach.png" width="300" alt="Approach with audio debrief"></p>
 
 ### Goals
 
-- **Number goals** tracked automatically from the journal, per day, week or month (for example *10 approaches this week* or *2 successes this week*).
-- A **checklist** of things to work on.
-- Free **notes**.
+- Number goals tracked from the journal.
+- Checklist and free notes.
 
 ### Settings
 
-- 4 colour themes, square or round calendar days.
-- Heading font (Manrope, Inter, Sora, Playfair, Cinzel) and text font (Manrope, Inter, Sora).
-- Language: English (default), French or Spanish.
-- Backup: export and import everything as JSON (audio files excluded).
+- Colour themes, square or round days, fonts.
+- English, French or Spanish.
+- JSON backup.
 
 <p align="center"><img src="docs/themes.png" alt="The four colour themes"></p>
-
-Swipe left or right to move between the three tabs.
 
 ## Project layout
 
