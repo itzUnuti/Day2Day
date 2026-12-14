@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" class="th-glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Day2Day</title>
+<style>
+@font-face{font-family:'Manrope';font-weight:400;src:url(fonts/manrope-latin-400-normal.woff2)}
+@font-face{font-family:'Manrope';font-weight:600;src:url(fonts/manrope-latin-600-normal.woff2)}
+@font-face{font-family:'Manrope';font-weight:700;src:url(fonts/manrope-latin-700-normal.woff2)}
+@font-face{font-family:'Inter';font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:'Inter';font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:'Inter';font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:'Sora';font-weight:400;src:url(fonts/sora-latin-400-normal.woff2)}
+@font-face{font-family:'Sora';font-weight:600;src:url(fonts/sora-latin-600-normal.woff2)}
+@font-face{font-family:'Sora';font-weight:700;src:url(fonts/sora-latin-700-normal.woff2)}
+@font-face{font-family:'Playfair';font-weight:600 700;src:url(fonts/playfair-display-latin-600-normal.woff2)}
+@font-face{font-family:'Cinzel';font-weight:600 700;src:url(fonts/cinzel-latin-700-normal.woff2)}
+/* Colour themes: every colour of the app comes from these variables. */
+:root{--tabh:53px;--head:'Manrope';--body:'Manrope';--inst:#ff8fc8}
+html.th-glass{--bg:#070b14;--line:rgba(255,255,255,.09);--txt:#eef1f8;--mut:#8b93a8;--ok:#7c9cff;--open:#c08cff;--rej:#5c6680;--danger:#ff6b81;--l1:rgba(124,156,255,.2);--l2:rgba(124,156,255,.5);--l3:#8aa6ff;--grad:linear-gradient(135deg,#7c9cff,#c08cff);--ink:#0a0f1f;--page:radial-gradient(700px 420px at 0% -5%,#2a3f8a66,transparent 70%),radial-gradient(600px 420px at 110% 30%,#6a2f9a44,transparent 70%),radial-gradient(500px 400px at 20% 110%,#16508a44,transparent 70%),#070b14;--cardbg:rgba(255,255,255,.05);--cardborder:rgba(255,255,255,.08);--tabs:rgba(9,13,24,.94);--tabon:#a9bcff;--fabglow:#7c9cff55;--l3glow:#7c9cff66;--dayr:12px;--sel:#fff;--opt:#101626}
+html.th-onyx{--bg:#0a0a0b;--line:#25252a;--txt:#f2eee6;--mut:#8f8a81;--ok:#d4af6a;--open:#aab4c3;--rej:#5f636c;--danger:#d9705f;--l1:#33291b;--l2:#7a6237;--l3:#d9b674;--grad:linear-gradient(135deg,#ecd29a,#b88f48);--ink:#1a1408;--page:#0a0a0b;--cardbg:linear-gradient(180deg,#17171a,#111113);--cardborder:#232327;--tabs:#0a0a0bf0;--tabon:#d4af6a;--fabglow:#b88f4833;--l3glow:transparent;--dayr:8px;--sel:#d4af6a;--opt:#141416}
+html.th-graphite{--bg:#0b0c0e;--line:#22252a;--txt:#ecefee;--mut:#7c8481;--ok:#34d399;--open:#f2c25b;--rej:#7d8a9c;--danger:#f0716a;--l1:#0f382a;--l2:#177a5a;--l3:#34d399;--grad:linear-gradient(135deg,#34d399,#2bbd88);--ink:#04160f;--page:#0b0c0e;--cardbg:#141619;--cardborder:#1f2226;--tabs:#0b0c0ef2;--tabon:#34d399;--fabglow:#34d39930;--l3glow:#34d39955;--dayr:9px;--sel:#34d399;--opt:#141619}
+html.th-capitaine{--bg:#0c0a08;--line:#2a231b;--txt:#efe6d4;--mut:#9a8c76;--ok:#c9a24d;--open:#b8673f;--rej:#6e6658;--danger:#c9533a;--l1:#33281a;--l2:#7a5f2e;--l3:#d1ab55;--grad:linear-gradient(180deg,#d8b562,#a9822f);--ink:#1a1206;--page:radial-gradient(600px 400px at 50% -10%,#2a1f1255,transparent 70%),#0c0a08;--cardbg:#16120e;--cardborder:#2b2319;--tabs:#0c0a08f2;--tabon:#c9a24d;--fabglow:#00000099;--l3glow:transparent;--dayr:6px;--sel:#c9a24d;--opt:#16120e}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--page)}
+body{color:var(--txt);font:15px/1.4 var(--body),system-ui,sans-serif;margin:0;height:100vh;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.pager{position:fixed;left:0;right:0;top:0;bottom:var(--tabh);overflow:hidden}
+.rail{display:flex;contain:layout paint;width:300%;height:100%;will-change:transform;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.page{contain:layout paint;width:33.3334%;height:100%;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain}
+.page>.in{max-width:480px;margin:0 auto;padding:16px 14px 110px}
+@media (prefers-reduced-motion:reduce){.rail{transition:none!important}}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1,#formTitle{font-family:var(--head),system-ui,sans-serif;font-size:22px;font-weight:700;letter-spacing:-.005em}
+h2,label{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:600;color:var(--mut)}
+h2{margin-bottom:8px}
+label{display:block;margin:14px 0 5px}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}
+.empty{color:var(--mut);text-align:center;padding:14px}
+
+/* Surfaces */
+.stat,.item,.goal,.todo,.player,.nav,.day,.choice,input,textarea,select,.ic,.btn:not(.main):not(.danger),.seg button,.fontrow button{background:var(--cardbg);border:1px solid var(--cardborder)}
+select option{background:var(--opt)}
+input,textarea,select{width:100%;border-radius:10px;padding:11px;color-scheme:dark}
+textarea{resize:none}
+.nav{width:42px;height:42px;border-radius:12px;font-size:22px}
+
+/* Journal */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stat{border-radius:12px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-family:var(--head),system-ui,sans-serif;font-size:21px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:11px;color:var(--mut)}
+.stat b,.count,.times,.day small{font-variant-numeric:tabular-nums}
+.stat.streak b{display:flex;align-items:center;justify-content:center;gap:3px;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--f1)}
+.stat.streak svg{width:22px;height:22px;flex:none}.stat.streak .o{fill:var(--f1)}.stat.streak .c{fill:var(--f2)}
+.stat.streak span{color:var(--f1);opacity:.85}
+/* The streak keeps the same colours in every theme. */
+.stat.streak.t0{--f1:#5d6578;--f2:#7e869b}.stat.streak.t0 span{color:var(--mut)}
+.stat.streak.t1{--f1:#ffa24a;--f2:#ffd98a;background:rgba(255,162,74,.10);border-color:rgba(255,162,74,.35)}
+.stat.streak.t2{--f1:#ff6d2e;--f2:#ffc94f;background:rgba(255,109,46,.16);border-color:rgba(255,109,46,.5);box-shadow:0 0 18px rgba(255,109,46,.22)}
+.stat.streak.t3{--f1:#ff4170;--f2:#ffa94a;background:rgba(255,65,112,.17);border-color:rgba(255,65,112,.55);box-shadow:0 0 20px rgba(255,65,112,.28)}
+.stat.streak.t4{--f1:#ffd66e;--f2:#fffbe8;background:linear-gradient(135deg,rgba(255,214,110,.26),rgba(255,143,200,.16));border-color:rgba(255,214,110,.7);box-shadow:0 0 24px rgba(255,214,110,.35)}
+.stat.streak.pending svg{opacity:.4}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.dow{text-align:center;font-size:11px;color:var(--mut)}
+.day{aspect-ratio:1;border-radius:var(--dayr);position:relative;font-size:13px}
+html.round .day{border-radius:50%}
+.day small{position:absolute;right:4px;bottom:1px;font-size:10px;font-weight:700}
+html.round .day small{right:50%;transform:translateX(50%);bottom:-1px}
+.day.l1{background:var(--l1)}.day.l2{background:var(--l2)}.day.l3{background:var(--l3);color:var(--ink);box-shadow:0 0 16px var(--l3glow)}
+.day.l1,.day.l2,.day.l3{border-color:transparent}
+.day.today{border-color:var(--mut)}.day.sel{border:1px solid var(--sel);box-shadow:0 0 0 2px color-mix(in srgb,var(--sel) 25%,transparent)}
+.item{display:block;width:100%;text-align:left;border-radius:12px;padding:12px;margin-bottom:8px;border-left:3px solid}
+.item.success{border-left-color:var(--ok)}.item.open{border-left-color:var(--open)}.item.reject{border-left-color:var(--rej)}.item.instant{border-left-color:var(--inst)}
+.item p{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mic{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-left:6px;color:var(--mut)}
+.fab{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + 14px);width:min(452px,calc(100% - 28px));background:var(--grad);color:var(--ink);font-weight:700;padding:15px;border-radius:18px;box-shadow:0 10px 34px var(--fabglow);transition:opacity .25s,transform .25s}
+.fab.hide{opacity:0;pointer-events:none;transform:translate(-50%,16px)}
+.tabs{position:fixed;z-index:10;left:0;right:0;bottom:0;background:var(--tabs);border-top:1px solid var(--cardborder);display:flex;justify-content:center}
+.tabs button{flex:1;max-width:200px;height:52px;color:var(--mut);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.tabs button.on{color:var(--tabon)}.tabs svg{width:18px;height:18px;flex:none}
+
+/* Goals */
+.sec{display:flex;align-items:center;justify-content:space-between;margin:26px 0 8px}.sec h2{margin:0}
+.small{color:var(--mut);font-size:12px;text-decoration:underline}
+.goal{border-radius:12px;padding:10px 6px 12px 12px;margin-bottom:8px}
+.goal strong{font-size:14px}.count{font-size:13px;color:var(--mut);white-space:nowrap}.goal.done .count{color:var(--ok);font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 6px 0 0}.bar i{display:block;height:100%;background:var(--grad);opacity:.75}.goal.done .bar i{opacity:1}
+.x{color:var(--mut);font-size:20px;width:34px;height:34px;flex:none}
+.addgoal{display:grid;grid-template-columns:58px 1fr 1fr 44px;gap:6px;margin-top:4px}
+.addgoal input,.addgoal select,.addrow input{padding:10px 8px}
+.addrow{display:flex;gap:6px;margin-top:4px}
+.plus{background:var(--grad);color:var(--ink);border-radius:10px;font-size:22px;font-weight:700;min-width:44px}
+.todo{display:flex;align-items:center;gap:10px;border-radius:12px;padding:6px 6px 6px 12px;margin-bottom:6px}
+.box{width:24px;height:24px;border-radius:7px;border:2px solid var(--mut);flex:none;font-size:14px;font-weight:700;color:var(--ink);line-height:20px}
+.todo span{flex:1;word-break:break-word;padding:6px 0}
+.todo.done .box{background:var(--ok);border-color:var(--ok)}.todo.done span{color:var(--mut);text-decoration:line-through}
+#notesAll{min-height:150px;line-height:1.5}
+
+/* Settings */
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.theme{border-radius:14px;padding:12px;text-align:left;border:2px solid rgba(255,255,255,.08);color:#f1f1f4;min-height:78px;display:flex;flex-direction:column;justify-content:space-between}
+.theme.on{border-color:var(--sel)}
+.theme strong{font-size:13px}.theme .dots{display:flex;gap:5px;margin-top:10px}.theme .dots i{width:16px;height:16px;border-radius:50%}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button,.fontrow button{border-radius:10px;padding:11px 4px;font-size:13px;font-weight:600}
+.seg button.on,.fontrow button.on{background:var(--grad);color:var(--ink);border-color:transparent}
+.fontrow{display:flex;flex-wrap:wrap;gap:6px}.fontrow button{flex:1 1 30%;font-size:15px}
+
+/* Approach form */
+#sheet{position:fixed;z-index:20;inset:0;background:var(--page);overflow:auto;padding:16px 14px 40px;display:none}
+.inner{max-width:452px;margin:0 auto}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.choice{border-radius:12px;padding:12px 4px;font-size:13px;font-weight:600}
+.choice.instant.on{background:linear-gradient(135deg,#ff8fc8,#c08cff);color:#2a0a1f;border-color:transparent}
+.choice.success.on{background:var(--grad);color:var(--ink);border-color:transparent}
+.choice.open.on{background:var(--open);color:#14101c;border-color:transparent}
+.choice.reject.on{background:var(--rej);color:#fff;border-color:transparent}
+.btn{width:100%;border-radius:12px;padding:13px;margin-top:8px}
+.btn.main{background:var(--grad);color:var(--ink);font-weight:700;margin-top:20px}
+.btn.danger{color:var(--danger);background:var(--cardbg);border:1px solid var(--cardborder)}
+.player{display:flex;align-items:center;gap:8px;border-radius:14px;padding:10px}
+.pp{width:44px;height:44px;border-radius:50%;background:var(--grad);color:var(--ink);flex:none;display:grid;place-items:center}
+.track{flex:1;min-width:0}
+.track input{padding:0;border:0;background:none;height:22px;accent-color:var(--ok);display:block}
+.times{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.player.off .pp,.player.off .track{opacity:.35}
+.ic{width:42px;height:42px;border-radius:12px;color:var(--txt);display:grid;place-items:center;flex:none}
+.ic.danger{color:var(--danger)}.ic.rec{background:var(--danger);color:#2b0510;border-color:transparent}.ic:disabled{opacity:.35}
+.recdot{color:var(--danger);font-weight:700}
+.player svg{width:22px;height:22px}
+#err{color:var(--danger);text-align:center;margin-top:8px;min-height:20px}
+</style>
+</head>
+<body>
+<div class="pager"><div class="rail" id="rail">
+<section class="page" id="p-journal"><div class="in">
+<div class="row"><button class="nav" id="prev" data-ta="prevMonth">‹</button><h1 id="month"></h1><button class="nav" id="next" data-ta="nextMonth">›</button></div>
+<div class="stats" id="stats"></div>
+<div class="grid" id="cal"></div>
+<div style="height:18px"></div>
+<h2 id="dayTitle"></h2>
+<div id="list"></div>
+</div></section>
+
+<section class="page" id="p-goals"><div class="in">
+<h1 data-t="goalsTitle"></h1>
+<div class="sec"><h2 data-t="numGoals"></h2></div>
+<div id="goals"></div>
+<form class="addgoal" id="goalForm">
+  <input id="gN" type="number" inputmode="numeric" min="1" max="999" value="5" data-ta="number">
+  <select id="gKind" data-ta="type"><option value="all"></option><option value="instant"></option><option value="success"></option><option value="open"></option></select>
+  <select id="gPeriod" data-ta="period"><option value="day" data-t="perDay"></option><option value="week" data-t="perWeek" selected></option><option value="month" data-t="perMonth"></option></select>
+  <button class="plus" data-ta="addGoal">+</button>
+</form>
+<p class="hint" data-t="progressHint"></p>
+<div class="sec"><h2 data-t="checklist"></h2><button class="small" id="clearDone" data-t="clearDone"></button></div>
+<div id="todos"></div>
+<form class="addrow" id="todoForm"><input id="tText" maxlength="200" autocomplete="off" data-ta="newItem"><button class="plus" data-ta="addItem">+</button></form>
+<div class="sec"><h2 data-t="notesTitle"></h2></div>
+<textarea id="notesAll" maxlength="20000"></textarea>
+</div></section>
+
+<section class="page" id="p-settings"><div class="in">
+<h1 data-t="settings"></h1>
+<div class="sec"><h2 data-t="theme"></h2></div>
+<div class="themes" id="themes"></div>
+<div class="sec"><h2 data-t="days"></h2></div>
+<div class="seg" id="segShape"><button data-v="square" data-t="square"></button><button data-v="round" data-t="round"></button></div>
+<div class="sec"><h2 data-t="headFont"></h2></div>
+<div class="fontrow" id="headFonts"></div>
+<div class="sec"><h2 data-t="bodyFont"></h2></div>
+<div class="fontrow" id="bodyFonts"></div>
+<div class="sec"><h2 data-t="language"></h2></div>
+<div class="seg" id="segLang"><button data-v="fr">Français</button><button data-v="en">English</button><button data-v="es">Español</button></div>
+<div id="backupBox">
+<div class="sec"><h2 data-t="backup"></h2></div>
+<div class="seg"><button id="exp" data-t="export"></button><button id="imp" data-t="import"></button></div>
+<p class="hint" data-t="backupHint"></p>
+</div>
+</div></section>
+</div></div>
+
+<button class="fab" id="add" data-t="add"></button>
+<nav class="tabs">
+<button data-p="journal" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-t="tabJournal"></span></button>
+<button data-p="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg><span data-t="tabGoals"></span></button>
+<button data-p="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="tabSettings"></span></button>
+</nav>
+
+<div id="sheet"><div class="inner">
+  <div class="row"><h1 id="formTitle"></h1><button class="nav" id="close" data-ta="close">×</button></div>
+  <label data-t="result"></label>
+  <div class="choices">
+    <button class="choice instant" data-r="instant" data-t="r_instant"></button>
+    <button class="choice success" data-r="success" data-t="r_success"></button>
+    <button class="choice open" data-r="open" data-t="r_open"></button>
+    <button class="choice reject" data-r="reject" data-t="r_reject"></button>
+  </div>
+  <label for="date" data-t="date"></label><input id="date" type="datetime-local">
+  <div id="contact">
+    <label for="name" data-t="name"></label><input id="name" autocomplete="off" maxlength="40">
+    <label for="phone" data-t="phone"></label><input id="phone" autocomplete="off" maxlength="40">
+    <div id="meetBox"><label for="meet" data-t="firstDateQ"></label><input id="meet" autocomplete="off" maxlength="120"></div>
+  </div>
+  <label for="notes" data-t="notes"></label><textarea id="notes" rows="4" maxlength="2000"></textarea>
+  <div id="audioBox">
+    <label data-t="debrief"></label>
+    <div class="player" id="player">
+      <button class="pp" id="ppBtn"></button>
+      <div class="track"><input type="range" id="seek" min="0" max="1000" value="0" data-ta="position"><div class="times"><span id="tCur">0:00</span><span id="tDur">--:--</span></div></div>
+      <button class="ic" id="act1"></button>
+      <button class="ic" id="act2"></button>
+    </div>
+    <p class="hint" id="audioHint"></p>
+  </div>
+  <p class="hint" id="noAudio" data-t="noAudio"></p>
+  <button class="btn main" id="save" data-t="save"></button>
+  <p id="err"></p>
+  <button class="btn danger" id="del"></button>
+</div></div>
+
+<script>
+const N = window.Native;
+const $ = id => document.getElementById(id);
+const KEY = 'day2day';
+
+// ---- Texts (French, English, Spanish) ----
+const TEXT = {
+fr:{tabJournal:'Journal',tabGoals:'Objectifs',tabSettings:'Réglages',add:'+ Ajouter une approche',prevMonth:'Mois précédent',nextMonth:'Mois suivant',
+ thisMonth:'ce mois',successPct:'réussies',openPct:'open réussi',streak:'Streak',streakAria:n=>'Streak : '+n+' jour'+(n>1?'s':'')+' de suite',
+ dayCount:n=>n+' approche'+(n>1?'s':''),noneToday:'Aucune approche ce jour.',firstDate:'1er date : ',audioAria:'Debrief audio',
+ r_instant:'Instant date',r_success:'Réussie',r_open:'Open réussi',r_reject:'Rejet',
+ newTitle:'Nouvelle approche',edit:'Modifier',close:'Fermer',result:'Résultat',date:'Date',name:'Prénom',phone:'Numéro/Insta',firstDateQ:'1er date ?',notes:'Notes',debrief:'Debrief :',save:'Enregistrer',
+ del:'Supprimer cette approche',delConfirm:'Confirmer la suppression',noAudio:"Le debrief audio est disponible dans l'application Android.",position:'Position',
+ errRec:"Arrêtez d'abord l'enregistrement.",errImport:"Attendez la fin de l'import.",errResult:'Choisissez un résultat.',errDate:'Indiquez la date.',errSave:"L'enregistrement a échoué.",
+ recording:'Enregistrement en cours.',importing:'Import en cours…',trashAgain:'Touchez à nouveau la corbeille pour supprimer le debrief.',
+ aPlay:'Lecture',aPause:'Pause',aImport:'Importer un fichier audio',aRecord:'Enregistrer un débrief',aStop:"Arrêter l'enregistrement",aTrash:"Supprimer l'audio",aTrashOk:"Confirmer la suppression de l'audio",aExport:"Exporter l'audio",
+ goalsTitle:'Objectifs',numGoals:'Objectifs chiffrés',progressHint:'La progression se calcule à partir du journal.',checklist:'Checklist',clearDone:'Retirer les points cochés',notesTitle:'Notes',
+ noGoals:"Aucun objectif chiffré pour l'instant.",emptyList:'Checklist vide.',number:'Nombre',type:'Type',period:'Période',addGoal:"Ajouter l'objectif",newItem:'Nouveau point',addItem:'Ajouter le point',
+ delGoal:'Supprimer cet objectif',delItem:'Supprimer ce point',check:'Cocher',uncheck:'Décocher',perDay:'/ jour',perWeek:'/ semaine',perMonth:'/ mois',
+ kind:{all:['approche','approches'],instant:['instant date','instant dates'],success:['réussite','réussites'],open:['open réussi','opens réussis']},
+ when:{day:"aujourd'hui",week:'cette semaine',month:'ce mois'},
+ settings:'Réglages',theme:'Thème de couleur',days:'Jours du calendrier',square:'Carrés',round:'Ronds',headFont:'Police des titres',bodyFont:'Police du texte',language:'Langue',
+ backup:'Sauvegarde',export:'Exporter',import:'Importer',backupHint:"L'export contient le journal, les objectifs et les notes, sans les audios.",
+ dow:['L','M','M','J','V','S','D'],locale:'fr-FR'},
+en:{tabJournal:'Journal',tabGoals:'Goals',tabSettings:'Settings',add:'+ Add an approach',prevMonth:'Previous month',nextMonth:'Next month',
+ thisMonth:'this month',successPct:'successes',openPct:'good opens',streak:'Streak',streakAria:n=>'Streak: '+n+' day'+(n>1?'s':'')+' in a row',
+ dayCount:n=>n+' approach'+(n>1?'es':''),noneToday:'No approaches on this day.',firstDate:'First date: ',audioAria:'Audio debrief',
+ r_instant:'Instant date',r_success:'Success',r_open:'Good open',r_reject:'Rejection',
+ newTitle:'New approach',edit:'Edit',close:'Close',result:'Result',date:'Date',name:'First name',phone:'Number/Insta',firstDateQ:'First date?',notes:'Notes',debrief:'Debrief:',save:'Save',
+ del:'Delete this approach',delConfirm:'Confirm deletion',noAudio:'Audio debriefs are available in the Android app.',position:'Position',
+ errRec:'Stop the recording first.',errImport:'Wait for the import to finish.',errResult:'Choose a result.',errDate:'Enter the date.',errSave:'Saving failed.',
+ recording:'Recording.',importing:'Importing…',trashAgain:'Tap the bin again to delete the debrief.',
+ aPlay:'Play',aPause:'Pause',aImport:'Import an audio file',aRecord:'Record a debrief',aStop:'Stop recording',aTrash:'Delete the audio',aTrashOk:'Confirm deleting the audio',aExport:'Export the audio',
+ goalsTitle:'Goals',numGoals:'Number goals',progressHint:'Progress is calculated from the journal.',checklist:'Checklist',clearDone:'Remove checked items',notesTitle:'Notes',
+ noGoals:'No number goals yet.',emptyList:'The checklist is empty.',number:'Number',type:'Type',period:'Period',addGoal:'Add the goal',newItem:'New item',addItem:'Add the item',
+ delGoal:'Delete this goal',delItem:'Delete this item',check:'Check',uncheck:'Uncheck',perDay:'/ day',perWeek:'/ week',perMonth:'/ month',
+ kind:{all:['approach','approaches'],instant:['instant date','instant dates'],success:['success','successes'],open:['good open','good opens']},
+ when:{day:'today',week:'this week',month:'this month'},
+ settings:'Settings',theme:'Colour theme',days:'Calendar days',square:'Square',round:'Round',headFont:'Heading font',bodyFont:'Text font',language:'Language',
+ backup:'Backup',export:'Export',import:'Import',backupHint:'The export contains the journal, goals and notes, without the audio.',
+ dow:['M','T','W','T','F','S','S'],locale:'en-GB'},
+es:{tabJournal:'Diario',tabGoals:'Objetivos',tabSettings:'Ajustes',add:'+ Añadir un acercamiento',prevMonth:'Mes anterior',nextMonth:'Mes siguiente',
+ thisMonth:'este mes',successPct:'éxitos',openPct:'opens',streak:'Streak',streakAria:n=>'Streak: '+n+' día'+(n>1?'s':'')+' seguido'+(n>1?'s':''),
+ dayCount:n=>n+' acercamiento'+(n>1?'s':''),noneToday:'Ningún acercamiento este día.',firstDate:'Primera cita: ',audioAria:'Debrief de audio',
+ r_instant:'Instant date',r_success:'Éxito',r_open:'Open logrado',r_reject:'Rechazo',
+ newTitle:'Nuevo acercamiento',edit:'Editar',close:'Cerrar',result:'Resultado',date:'Fecha',name:'Nombre',phone:'Número/Insta',firstDateQ:'¿Primera cita?',notes:'Notas',debrief:'Debrief:',save:'Guardar',
+ del:'Eliminar este acercamiento',delConfirm:'Confirmar eliminación',noAudio:'El debrief de audio está disponible en la app de Android.',position:'Posición',
+ errRec:'Primero detén la grabación.',errImport:'Espera a que termine la importación.',errResult:'Elige un resultado.',errDate:'Indica la fecha.',errSave:'No se pudo guardar.',
+ recording:'Grabando.',importing:'Importando…',trashAgain:'Toca la papelera otra vez para eliminar el debrief.',
+ aPlay:'Reproducir',aPause:'Pausa',aImport:'Importar un archivo de audio',aRecord:'Grabar un debrief',aStop:'Detener la grabación',aTrash:'Eliminar el audio',aTrashOk:'Confirmar la eliminación del audio',aExport:'Exportar el audio',
+ goalsTitle:'Objetivos',numGoals:'Objetivos numéricos',progressHint:'El progreso se calcula a partir del diario.',checklist:'Checklist',clearDone:'Quitar los marcados',notesTitle:'Notas',
+ noGoals:'Aún no hay objetivos numéricos.',emptyList:'La checklist está vacía.',number:'Número',type:'Tipo',period:'Periodo',addGoal:'Añadir el objetivo',newItem:'Nuevo punto',addItem:'Añadir el punto',
+ delGoal:'Eliminar este objetivo',delItem:'Eliminar este punto',check:'Marcar',uncheck:'Desmarcar',perDay:'/ día',perWeek:'/ semana',perMonth:'/ mes',
+ kind:{all:['acercamiento','acercamientos'],instant:['instant date','instant dates'],success:['éxito','éxitos'],open:['open logrado','opens logrados']},
+ when:{day:'hoy',week:'esta semana',month:'este mes'},
+ settings:'Ajustes',theme:'Tema de color',days:'Días del calendario',square:'Cuadrados',round:'Redondos',headFont:'Fuente de títulos',bodyFont:'Fuente del texto',language:'Idioma',
+ backup:'Copia de seguridad',export:'Exportar',import:'Importar',backupHint:'La exportación incluye el diario, los objetivos y las notas, sin los audios.',
+ dow:['L','M','X','J','V','S','D'],locale:'es-ES'}
+};
+const t = (k, ...a) => { const v = TEXT[settings.lang][k]; return typeof v === 'function' ? v(...a) : v };
+
+// ---- Appearance ----
+const THEMES = {
+  glass:{name:'Midnight Glass', bg:'linear-gradient(135deg,#101b3d,#24123a)', dots:['#7c9cff','#c08cff','#8aa6ff']},
+  onyx:{name:'Onyx & Or', bg:'linear-gradient(135deg,#19191c,#0d0d0e)', dots:['#d4af6a','#aab4c3','#7a6237']},
+  graphite:{name:'Graphite Émeraude', bg:'linear-gradient(135deg,#171a1d,#0d0f11)', dots:['#34d399','#f2c25b','#177a5a']},
+  capitaine:{name:'Capitaine', bg:'linear-gradient(135deg,#21180f,#0e0b08)', dots:['#c9a24d','#b8673f','#7a5f2e']},
+};
+const HEAD_FONTS = ['Manrope','Inter','Sora','Playfair','Cinzel'], BODY_FONTS = ['Manrope','Inter','Sora'];
+const FONT_NAME = {Manrope:'Manrope', Inter:'Inter', Sora:'Sora', Playfair:'Playfair', Cinzel:'Cinzel'};
+const DEFAULT_SETTINGS = {theme:'glass', round:false, head:'Manrope', body:'Manrope', lang:'en'};
+function cleanSettings(s){
+  s = s && typeof s === 'object' ? s : {};
+  return {theme: THEMES[s.theme] ? s.theme : 'glass', round: !!s.round,
+    head: HEAD_FONTS.includes(s.head) ? s.head : 'Manrope', body: BODY_FONTS.includes(s.body) ? s.body : 'Manrope',
+    lang: TEXT[s.lang] ? s.lang : 'en'};
+}
+
+// Each result also counts as every result below it: an instant date is a success and a successful open.
+const RANK = {reject:0, open:1, success:2, instant:3};
+const KINDS = ['all','instant','success','open'], PERIODS = ['day','week','month'];
+const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
+const FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M12.6 1.8c.4 3 2.4 4.6 3.9 6.6 1.3 1.7 2.2 3.4 2.2 5.6A6.7 6.7 0 0 1 12 20.7 6.7 6.7 0 0 1 5.3 14c0-2.6 1.4-4.5 2.8-5.8.1 1.7.8 2.9 2 3.5-.3-3.9.5-7.2 2.5-9.9z"/><path class="c" d="M12.2 11.2c1.2 1.6 3 2.8 3 5a3.2 3.2 0 0 1-6.4 0c0-1.3.7-2.3 1.5-3 .1.8.5 1.4 1.1 1.6-.2-1.3.1-2.5.8-3.6z"/></svg>';
+const FIELDS = ['date','name','phone','notes','meet'];
+const pad = n => String(n).padStart(2,'0');
+const dayKey = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const str = v => typeof v === 'string' ? v : '';
+const okId = id => typeof id === 'string' && /^[a-z0-9]+$/.test(id);
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+
+let memory = '[]';
+function loadRaw(){ if(N) return N.load(); try{ return localStorage.getItem(KEY) || memory }catch(e){ return memory } }
+
+// Entries saved by 1.1 and 1.2 had two separate date fields.
+function oldMeet(e){
+  const when = str(e.meetWhen) ? new Date(e.meetWhen).toLocaleString('fr-FR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
+  return [when, str(e.meetPlace)].filter(Boolean).join(' · ');
+}
+function cleanEntries(list){
+  if(!Array.isArray(list)) return [];
+  return list.filter(e => e && e.result in RANK && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(e.date) && okId(e.id)).map(e => {
+    // The theme field was removed in 1.4: keep what was written by moving it into the notes.
+    const theme = str(e.theme), notes = str(e.notes);
+    return {id:e.id, date:e.date, result:e.result, name:str(e.name), phone:str(e.phone),
+      notes: theme && !notes.includes(theme) ? theme + (notes ? '\n' + notes : '') : notes,
+      audio:str(e.audio), meet:str(e.meet) || oldMeet(e)};
+  });
+}
+function cleanGoals(list){
+  return Array.isArray(list) ? list.filter(g => g && okId(g.id) && KINDS.includes(g.kind) && PERIODS.includes(g.period) && +g.n >= 1)
+    .map(g => ({id:g.id, n:Math.min(999, Math.round(+g.n)), kind:g.kind, period:g.period})) : [];
+}
+function cleanTodos(list){
+  return Array.isArray(list) ? list.filter(x => x && okId(x.id) && str(x.text).trim()).map(x => ({id:x.id, text:x.text.trim(), done:!!x.done})) : [];
+}
+// Before 1.4 the file held only the list of approaches.
+function parse(raw){
+  let d; try{ d = JSON.parse(raw) }catch(e){ d = null }
+  if(Array.isArray(d)) d = {entries:d};
+  if(!d || typeof d !== 'object') d = {};
+  return {entries:cleanEntries(d.entries), goals:cleanGoals(d.goals), todos:cleanTodos(d.todos), notes:str(d.notes), settings:cleanSettings(d.settings)};
+}
+let {entries, goals, todos, notes, settings} = parse(loadRaw());
+function persist(){
+  const s = JSON.stringify({v:3, entries, goals, todos, notes, settings});
+  if(N) return N.save(s);
+  memory = s; try{ localStorage.setItem(KEY,s) }catch(e){}
+  return true;
+}
+
+const now = new Date();
+let view = new Date(now.getFullYear(), now.getMonth(), 1);
+let selected = dayKey(now), page = 'journal';
+let draft = null, recording = false, playing = false, copying = false, dirtyAudio = [];
+
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e }
+
+function render(){
+  const L = t('locale');
+  const m = view.toLocaleDateString(L,{month:'long',year:'numeric'});
+  $('month').textContent = m.charAt(0).toUpperCase() + m.slice(1);
+  const prefix = dayKey(view).slice(0,7);
+  const month = entries.filter(e => e.date.startsWith(prefix));
+  const pct = n => month.length ? Math.round(100*n/month.length)+'%' : '–';
+  const atLeast = r => month.filter(e => RANK[e.result] >= RANK[r]).length;
+  const counts = {}; entries.forEach(e => { const k = e.date.slice(0,10); counts[k] = (counts[k]||0)+1 });
+  let streak = 0; const d = new Date();
+  if(!counts[dayKey(d)]) d.setDate(d.getDate()-1);
+  while(counts[dayKey(d)]){ streak++; d.setDate(d.getDate()-1) }
+  const tiles = [[month.length,t('thisMonth')],[pct(atLeast('success')),t('successPct')],[pct(atLeast('open')),t('openPct')]].map(([v,l]) => {
+    const s = el('div','stat'); s.append(el('b','',v), el('span','',l)); return s });
+  // Streak tiers: 1, 3, 7 and 14 days (gold). The flame is dimmed while today has no approach yet.
+  const tier = streak >= 14 ? 4 : streak >= 7 ? 3 : streak >= 3 ? 2 : streak >= 1 ? 1 : 0;
+  const st = el('div','stat streak t' + tier + (streak && !counts[dayKey(new Date())] ? ' pending' : ''));
+  const sb = el('b');
+  sb.innerHTML = FLAME;
+  sb.append(String(streak));
+  st.append(sb, el('span','',t('streak')));
+  st.setAttribute('aria-label', t('streakAria', streak));
+  $('stats').replaceChildren(...tiles, st);
+
+  const cells = t('dow').map(x => el('div','dow',x));
+  for(let i = (view.getDay()+6)%7; i > 0; i--) cells.push(el('div'));
+  const last = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate();
+  // Brightest colour = 5 approaches, or this month's best day if higher.
+  let top = 5;
+  for(let i = 1; i <= last; i++) top = Math.max(top, counts[prefix+'-'+pad(i)] || 0);
+  const half = Math.floor(top/2);
+  const level = n => n >= top ? ' l3' : n > half ? ' l2' : n ? ' l1' : '';
+  const todayKey = dayKey(new Date());
+  for(let i = 1; i <= last; i++){
+    const k = prefix+'-'+pad(i), n = counts[k]||0;
+    const b = el('button','day'+level(n)+(k===todayKey?' today':'')+(k===selected?' sel':''), i);
+    b.setAttribute('aria-label', k+' : '+t('dayCount', n));
+    if(n) b.append(el('small','',n));
+    b.onclick = () => { selected = k; render() };
+    cells.push(b);
+  }
+  $('cal').replaceChildren(...cells);
+
+  const list = entries.filter(e => e.date.startsWith(selected)).sort((a,b) => a.date.localeCompare(b.date));
+  $('dayTitle').textContent = new Date(selected+'T12:00').toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'}) + ' · ' + t('dayCount', list.length);
+  $('list').replaceChildren(...(list.length ? list.map(e => {
+    const b = el('button','item '+e.result);
+    const head = el('strong','', e.date.slice(11,16)+'  '+t('r_'+e.result)+(e.name?' · '+e.name:''));
+    if(e.audio){ const m = el('span','mic'); m.innerHTML = MIC; m.setAttribute('aria-label',t('audioAria')); head.append(m) }
+    b.append(head);
+    if(e.meet) b.append(el('p','',t('firstDate') + e.meet));
+    if(e.notes) b.append(el('p','',e.notes));
+    b.onclick = () => openForm(e);
+    return b;
+  }) : [el('div','empty',t('noneToday'))]));
+  renderGoals();
+}
+
+// ---- Goals page ----
+function periodRange(p){
+  const d = new Date();
+  if(p === 'day') return [dayKey(d), dayKey(d)];
+  if(p === 'week'){
+    const s = new Date(d); s.setDate(d.getDate() - (d.getDay()+6)%7);
+    const e = new Date(s); e.setDate(s.getDate()+6);
+    return [dayKey(s), dayKey(e)];
+  }
+  return [dayKey(new Date(d.getFullYear(), d.getMonth(), 1)), dayKey(new Date(d.getFullYear(), d.getMonth()+1, 0))];
+}
+function progress(g){
+  const [a, b] = periodRange(g.period);
+  return entries.filter(e => {
+    const k = e.date.slice(0,10);
+    return k >= a && k <= b && (g.kind === 'all' || RANK[e.result] >= RANK[g.kind]);
+  }).length;
+}
+function renderGoals(){
+  $('goals').replaceChildren(...(goals.length ? goals.map(g => {
+    const n = progress(g), done = n >= g.n;
+    const c = el('div','goal'+(done?' done':'')), top = el('div','row'), right = el('div','row');
+    top.append(el('strong','', g.n+' '+t('kind')[g.kind][g.n>1?1:0]+' '+t('when')[g.period]));
+    right.append(el('span','count', (done?'✓ ':'')+n+' / '+g.n));
+    const x = el('button','x','×'); x.setAttribute('aria-label',t('delGoal'));
+    x.onclick = () => { goals = goals.filter(o => o.id !== g.id); persist(); renderGoals() };
+    right.append(x); top.append(right);
+    const bar = el('div','bar'), fill = el('i'); fill.style.width = Math.min(100, 100*n/g.n)+'%'; bar.append(fill);
+    c.append(top, bar);
+    return c;
+  }) : [el('p','empty',t('noGoals'))]));
+
+  const sorted = todos.filter(x => !x.done).concat(todos.filter(x => x.done));
+  $('todos').replaceChildren(...(sorted.length ? sorted.map(item => {
+    const r = el('div','todo'+(item.done?' done':''));
+    const box = el('button','box', item.done ? '✓' : ''); box.setAttribute('aria-label', t(item.done ? 'uncheck' : 'check'));
+    const toggle = () => { item.done = !item.done; persist(); renderGoals() };
+    box.onclick = toggle;
+    const span = el('span','',item.text); span.onclick = toggle;
+    const x = el('button','x','×'); x.setAttribute('aria-label',t('delItem'));
+    x.onclick = () => { todos = todos.filter(o => o.id !== item.id); persist(); renderGoals() };
+    r.append(box, span, x);
+    return r;
+  }) : [el('p','empty',t('emptyList'))]));
+  $('clearDone').style.display = todos.some(x => x.done) ? '' : 'none';
+}
+$('goalForm').onsubmit = ev => {
+  ev.preventDefault();
+  const n = parseInt($('gN').value, 10);
+  if(!(n >= 1)){ $('gN').focus(); return }
+  goals.push({id:newId(), n:Math.min(999, n), kind:$('gKind').value, period:$('gPeriod').value});
+  persist(); renderGoals();
+};
+$('todoForm').onsubmit = ev => {
+  ev.preventDefault();
+  const text = $('tText').value.trim();
+  if(!text) return;
+  todos.push({id:newId(), text, done:false});
+  $('tText').value = '';
+  persist(); renderGoals();
+};
+$('clearDone').onclick = () => { todos = todos.filter(x => !x.done); persist(); renderGoals() };
+let noteTimer = null;
+$('notesAll').value = notes;
+$('notesAll').oninput = () => { notes = $('notesAll').value; clearTimeout(noteTimer); noteTimer = setTimeout(flushNotes, 400) };
+function flushNotes(){ if(noteTimer){ clearTimeout(noteTimer); noteTimer = null; persist() } }
+$('notesAll').onblur = flushNotes;
+document.addEventListener('visibilitychange', flushNotes);
+
+// ---- Settings page ----
+function renderSettings(){
+  $('themes').replaceChildren(...Object.entries(THEMES).map(([id, th]) => {
+    const b = el('button','theme'+(settings.theme === id ? ' on' : ''));
+    b.style.background = th.bg;
+    const dots = el('span','dots');
+    th.dots.forEach(c => { const i = el('i'); i.style.background = c; dots.append(i) });
+    b.append(el('strong','',th.name), dots);
+    b.onclick = () => setSetting('theme', id);
+    return b;
+  }));
+  const fontButtons = (list, key) => list.map(f => {
+    const b = el('button', settings[key] === f ? 'on' : '', FONT_NAME[f]);
+    b.style.fontFamily = "'" + f + "'";
+    b.onclick = () => setSetting(key, f);
+    return b;
+  });
+  $('headFonts').replaceChildren(...fontButtons(HEAD_FONTS, 'head'));
+  $('bodyFonts').replaceChildren(...fontButtons(BODY_FONTS, 'body'));
+  document.querySelectorAll('#segShape button').forEach(b => b.classList.toggle('on', (b.dataset.v === 'round') === settings.round));
+  document.querySelectorAll('#segLang button').forEach(b => b.classList.toggle('on', b.dataset.v === settings.lang));
+}
+function setSetting(k, v){ settings[k] = v; persist(); applySettings() }
+document.querySelectorAll('#segShape button').forEach(b => b.onclick = () => setSetting('round', b.dataset.v === 'round'));
+document.querySelectorAll('#segLang button').forEach(b => b.onclick = () => setSetting('lang', b.dataset.v));
+function applyTexts(){
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll('[data-ta]').forEach(e => e.setAttribute('aria-label', t(e.dataset.ta)));
+  document.querySelectorAll('#gKind option').forEach(o => o.textContent = t('kind')[o.value][1]);
+}
+function applySettings(){
+  const h = document.documentElement;
+  h.className = 'th-' + settings.theme + (settings.round ? ' round' : '');
+  h.style.setProperty('--head', "'" + settings.head + "'");
+  h.style.setProperty('--body', "'" + settings.body + "'");
+  h.lang = settings.lang;
+  if(N && N.setLang) N.setLang(settings.lang);
+  applyTexts(); renderSettings(); render();
+  if(draft) refreshForm();
+}
+
+// ---- Tabs and swipe ----
+const PAGES = ['journal','goals','settings'];
+const rail = $('rail');
+function place(px){ rail.style.transform = px === undefined ? 'translateX(' + (-100/3*PAGES.indexOf(page)) + '%)' : 'translateX(' + px + 'px)' }
+function show(p){
+  flushNotes();
+  page = p;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  $('add').classList.toggle('hide', p !== 'journal');
+  rail.style.transition = '';
+  place();
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => show(b.dataset.p));
+// The pages follow the finger; releasing past a fifth of the screen, or with a quick flick, changes tab.
+let sx = null, sy = 0, st = 0, axis = null, W = 1, base = 0;
+document.addEventListener('touchstart', e => {
+  sx = null; axis = null;
+  if(draft || e.touches.length > 1 || e.target.closest('input[type=range]')) return;
+  sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+  W = rail.parentNode.clientWidth; base = -PAGES.indexOf(page) * W;
+}, {passive:true});
+document.addEventListener('touchmove', e => {
+  if(sx === null) return;
+  const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+  if(!axis){
+    if(Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+    axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+  }
+  if(axis !== 'x') return;
+  const i = PAGES.indexOf(page);
+  const edge = (dx > 0 && i === 0) || (dx < 0 && i === PAGES.length - 1);
+  if(rail.style.transition !== 'none') rail.style.transition = 'none';
+  place(base + (edge ? dx/4 : dx));
+}, {passive:true});
+function endSwipe(e){
+  if(sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx, dt = Math.max(1, Date.now() - st);
+  sx = null;
+  if(axis !== 'x') return;
+  const next = PAGES[PAGES.indexOf(page) + (dx < 0 ? 1 : -1)];
+  if(next && (Math.abs(dx) > W*0.2 || Math.abs(dx)/dt > 0.3)) show(next);
+  else { rail.style.transition = ''; place() }
+}
+document.addEventListener('touchend', endSwipe, {passive:true});
+document.addEventListener('touchcancel', endSwipe, {passive:true});
+
+// ---- Approach form ----
+function openForm(e){
+  const d = new Date();
+  draft = e ? {...e} : {id:newId(), date:selected+'T'+pad(d.getHours())+':'+pad(d.getMinutes()), result:'reject', name:'', phone:'', notes:'', audio:'', meet:''};
+  dirtyAudio = []; playing = false; disarmTrash(); loadAudio();
+  for(const f of FIELDS) $(f).value = draft[f] || '';
+  $('del').style.display = e ? '' : 'none';
+  delArmed = false;
+  $('err').textContent = '';
+  $('sheet').style.display = 'block'; $('sheet').scrollTop = 0;
+  refreshForm();
+}
+const SVG = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
+const ICON = {
+  play: SVG('<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>'),
+  pause: SVG('<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/>'),
+  import: SVG('<path d="M12 3v11M7.5 9.5 12 14l4.5-4.5M4 15v5h16v-5"/>'),
+  record: SVG('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),
+  stop: SVG('<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>'),
+  trash: SVG('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>'),
+  export: SVG('<path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M4 13v7h16v-7"/>'),
+};
+let dur = 0, pos = 0, ticker = null, dragging = false, recStart = 0, trashArmed = false, trashTimer = null, delArmed = false;
+function disarmTrash(){ clearTimeout(trashTimer); trashArmed = false }
+const fmt = ms => { const s = Math.max(0, Math.round(ms/1000)); return Math.floor(s/60) + ':' + pad(s%60) };
+function loadAudio(){ pos = 0; dur = draft && draft.audio && N ? N.duration(draft.audio) : 0 }
+function setIcon(b, name, label, cls, off){ b.innerHTML = ICON[name]; b.setAttribute('aria-label', t(label)); b.className = 'ic' + (cls ? ' ' + cls : ''); b.disabled = !!off }
+function refreshForm(){
+  $('formTitle').textContent = t(entries.some(x => x.id === draft.id) ? 'edit' : 'newTitle');
+  $('del').textContent = t(delArmed ? 'delConfirm' : 'del');
+  document.querySelectorAll('.choice').forEach(c => c.classList.toggle('on', c.dataset.r === draft.result));
+  $('contact').style.display = RANK[draft.result] >= RANK.success ? '' : 'none';
+  $('meetBox').style.display = draft.result === 'instant' ? 'none' : '';
+  $('audioBox').style.display = N ? '' : 'none';
+  $('noAudio').style.display = N ? 'none' : '';
+  const has = !!draft.audio && !recording;
+  $('player').classList.toggle('off', !has);
+  $('ppBtn').disabled = $('seek').disabled = !has;
+  $('ppBtn').innerHTML = ICON[playing ? 'pause' : 'play'];
+  $('ppBtn').setAttribute('aria-label', t(playing ? 'aPause' : 'aPlay'));
+  if(recording){ setIcon($('act1'),'import','aImport','',true); setIcon($('act2'),'stop','aStop','rec') }
+  else if(copying){ setIcon($('act1'),'import','importing','',true); setIcon($('act2'),'record','aRecord','',true) }
+  else if(draft.audio){ setIcon($('act1'),'trash', trashArmed ? 'aTrashOk' : 'aTrash', trashArmed ? 'rec' : 'danger'); setIcon($('act2'),'export','aExport') }
+  else { setIcon($('act1'),'import','aImport'); setIcon($('act2'),'record','aRecord') }
+  $('audioHint').textContent = recording ? t('recording') : copying ? t('importing') : trashArmed ? t('trashAgain') : '';
+  updateTime();
+}
+function updateTime(){
+  if(!draft) return;
+  if(recording){ $('tCur').className = 'recdot'; $('tCur').textContent = '● ' + fmt(Date.now() - recStart); $('tDur').textContent = ''; $('seek').value = 0; return }
+  $('tCur').className = '';
+  $('tCur').textContent = draft.audio ? fmt(pos) : '0:00';
+  $('tDur').textContent = draft.audio && dur ? fmt(dur) : '--:--';
+  if(!dragging) $('seek').value = dur ? Math.round(1000*pos/dur) : 0;
+}
+function startTicker(){
+  clearInterval(ticker);
+  ticker = setInterval(() => {
+    if(recording){ updateTime(); return }
+    if(!playing || !draft) return;
+    const p = N.position();
+    if(p >= 0 && !dragging){ pos = p; updateTime() }
+  }, 250);
+}
+function stopTicker(){ clearInterval(ticker); ticker = null }
+// Called by the Android side.
+function recStarted(){ recording = true; recStart = Date.now(); startTicker(); if(draft) refreshForm() }
+function recStopped(name){
+  recording = false; stopTicker();
+  if(!draft){ if(name) N.deleteAudio(name); return }
+  if(name){ if(draft.audio) dirtyAudio.push(draft.audio); draft.audio = name; loadAudio() }
+  refreshForm();
+}
+function audioCopying(){ copying = true; if(draft) refreshForm() }
+function audioPicked(id, name){
+  copying = false;
+  if(!draft || draft.id !== id){ if(name) N.deleteAudio(name); if(draft) refreshForm(); return }
+  recStopped(name);
+}
+function playStarted(){ playing = true; startTicker(); if(draft) refreshForm() }
+function playStopped(){ playing = false; stopTicker(); if(draft) refreshForm() }
+function playEnded(){ playing = false; stopTicker(); pos = 0; if(draft) refreshForm() }
+
+function closeForm(){
+  const d = draft; draft = null;
+  if(N && d){
+    N.stopRecord(); N.stopPlay();
+    const before = entries.find(x => x.id === d.id);
+    const keep = before ? before.audio : '';
+    [...dirtyAudio, d.audio].filter(a => a && a !== keep).forEach(a => N.deleteAudio(a));
+  }
+  $('sheet').style.display = 'none';
+  render();
+}
+function goBack(){
+  if(draft){ closeForm(); return true }
+  if(page !== 'journal'){ show('journal'); return true }
+  return false;
+}
+
+document.querySelectorAll('.choice').forEach(c => c.onclick = () => { draft.result = c.dataset.r; $('err').textContent = ''; refreshForm() });
+$('save').onclick = () => {
+  if(recording){ $('err').textContent = t('errRec'); return }
+  if(copying){ $('err').textContent = t('errImport'); return }
+  if(!draft.result){ $('err').textContent = t('errResult'); return }
+  for(const f of FIELDS) draft[f] = $(f).value.trim();
+  if(!draft.date){ $('err').textContent = t('errDate'); return }
+  if(RANK[draft.result] < RANK.success) draft.name = draft.phone = draft.meet = '';
+  if(draft.result === 'instant') draft.meet = '';
+  const i = entries.findIndex(x => x.id === draft.id), previous = entries.slice();
+  const oldAudio = i < 0 ? '' : entries[i].audio;
+  if(i < 0) entries.push(draft); else entries[i] = draft;
+  if(!persist()){ entries = previous; $('err').textContent = t('errSave'); return }
+  if(N) [...dirtyAudio, oldAudio].filter(a => a && a !== draft.audio).forEach(a => N.deleteAudio(a));
+  dirtyAudio = [];
+  selected = draft.date.slice(0,10);
+  view = new Date(+selected.slice(0,4), +selected.slice(5,7)-1, 1);
+  draft = null; if(N) N.stopPlay();
+  $('sheet').style.display = 'none'; render();
+};
+$('del').onclick = () => {
+  if(!delArmed){ delArmed = true; refreshForm(); return }
+  const gone = entries.find(x => x.id === draft.id);
+  entries = entries.filter(x => x.id !== draft.id); persist();
+  if(N && gone && gone.audio) N.deleteAudio(gone.audio);
+  closeForm();
+};
+$('ppBtn').onclick = () => { if(!draft.audio) return; if(playing) N.pause(); else N.play(draft.audio, Math.round(dur && pos >= dur - 250 ? 0 : pos)) };
+$('seek').oninput = () => { dragging = true; pos = $('seek').value/1000*dur; updateTime() };
+$('seek').onchange = () => { dragging = false; if(playing) N.seek(Math.round(pos)) };
+$('act1').onclick = () => {
+  if(recording || copying) return;
+  N.stopPlay();
+  if(draft.audio){
+    if(!trashArmed){
+      trashArmed = true; refreshForm();
+      trashTimer = setTimeout(() => { trashArmed = false; if(draft) refreshForm() }, 4000);
+      return;
+    }
+    disarmTrash(); dirtyAudio.push(draft.audio); draft.audio = ''; loadAudio(); refreshForm();
+  }
+  else N.pickAudio(draft.id);
+};
+$('act2').onclick = () => {
+  disarmTrash();
+  if(recording) N.stopRecord();
+  else if(draft.audio) N.exportAudio(draft.audio, 'debrief-' + ($('date').value || draft.date).slice(0,10));
+  else if(!copying){ N.stopPlay(); N.record() }
+};
+$('close').onclick = () => closeForm();
+$('add').onclick = () => openForm();
+$('prev').onclick = () => { view.setMonth(view.getMonth()-1); selected = dayKey(view); render() };
+$('next').onclick = () => { view.setMonth(view.getMonth()+1); selected = dayKey(view); render() };
+if(!N) $('backupBox').style.display = 'none';
+$('exp').onclick = () => { flushNotes(); N.exportData() };
+$('imp').onclick = () => N.pickImport();
+// Import adds what is missing; it never changes the settings.
+function importData(text){
+  const d = parse(text);
+  const has = list => new Set(list.map(x => x.id));
+  const e = has(entries), g = has(goals), tt = has(todos);
+  d.entries.filter(x => !e.has(x.id)).forEach(x => entries.push({...x, audio:''}));
+  d.goals.filter(x => !g.has(x.id)).forEach(x => goals.push(x));
+  d.todos.filter(x => !tt.has(x.id)).forEach(x => todos.push(x));
+  if(d.notes && !notes.includes(d.notes)) notes = notes ? notes + '\n\n' + d.notes : d.notes;
+  $('notesAll').value = notes;
+  persist();
+  render();
+}
+applySettings();
+</script>
+</body>
+</html>

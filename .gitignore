@@ -1,0 +1,10 @@
+# Build output
+build/
+*.apk
+
+# Signing key: keep it safe, never commit it
+*.keystore
+*.jks
+
+# Generated preview of the icon
+icon-preview.png
