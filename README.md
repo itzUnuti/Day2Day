@@ -1,48 +1,89 @@
-# Day2Day
+<p align="center"><img src="docs/icon.png" width="96" alt="Day2Day icon"></p>
 
-Journal personnel Android pour suivre ses approches au jour le jour. Toutes les données restent sur le téléphone : l'application n'a pas accès à Internet.
+<h1 align="center">Day2Day</h1>
 
-## Fonctionnalités
+<p align="center">A private Android journal to track your approaches, day after day.<br>Everything stays on the phone: the app has no Internet access.</p>
 
-- **Journal** : calendrier coloré selon le nombre d'approches du jour (échelle relative au meilleur jour du mois, 5 au minimum), statistiques du mois et streak.
-- **Approches** : résultat (Instant date, Réussie, Open réussi, Rejet), date, prénom, numéro/Insta, 1er date, notes.
-- **Debrief audio** : import d'un fichier ou enregistrement au micro, lecteur intégré, export du fichier.
-- **Objectifs** : objectifs chiffrés suivis automatiquement (par jour, semaine ou mois), checklist et notes libres.
-- **Réglages** : 4 thèmes de couleur, jours carrés ou ronds, police des titres et du texte, langue (français, anglais, espagnol), sauvegarde par export/import JSON.
+<p align="center">
+  <img src="docs/journal.png" width="240" alt="Journal">
+  <img src="docs/goals.png" width="240" alt="Goals">
+  <img src="docs/settings.png" width="240" alt="Settings">
+</p>
 
-Un résultat compte aussi pour tous ceux en dessous : une Instant date compte comme réussite et comme open réussi.
+## Features
 
-## Structure
+### Journal
 
-| Chemin | Contenu |
+- A calendar coloured by the number of approaches each day. The brightest colour is 5 approaches, or the month's best day if higher.
+- Monthly stats: number of approaches, success rate and good-open rate.
+- A **Streak** of consecutive days, whose flame changes colour at each tier. It dims while today has no approach yet.
+
+<p align="center"><img src="docs/streak.png" width="590" alt="Streak tiers"></p>
+
+### Approaches
+
+Each approach has a result, a date and notes. A successful one also stores a first name, a number or Instagram handle and a first date.
+
+| Result | Counts as |
 |---|---|
-| `assets/index.html` | Toute l'interface (HTML, CSS, JavaScript) |
-| `assets/fonts/` | Polices intégrées (licence SIL OFL, via Fontsource) |
-| `src/fr/day2day/journal/MainActivity.java` | WebView et pont natif : fichier de données, micro, lecture audio, import/export |
-| `res/` | Icône (adaptative et classique) et thème Android |
-| `tools/make_icon.py` | Génère les icônes dans `res/` (`pip install cairocffi`) |
-| `build.sh` | Compile et signe l'APK sans Gradle |
+| Instant date | instant date, success and good open |
+| Success | success and good open |
+| Good open | good open |
+| Rejection | approach only |
 
-## Compiler
+**Audio debrief**: import an audio file or record one with the microphone, then play it, seek through it or export it. Deleting a debrief asks for confirmation.
 
-Sur Debian ou Ubuntu :
+<p align="center"><img src="docs/approach.png" width="300" alt="Approach with audio debrief"></p>
+
+### Goals
+
+- **Number goals** tracked automatically from the journal, per day, week or month (for example *10 approaches this week* or *2 successes this week*).
+- A **checklist** of things to work on.
+- Free **notes**.
+
+### Settings
+
+- 4 colour themes, square or round calendar days.
+- Heading font (Manrope, Inter, Sora, Playfair, Cinzel) and text font (Manrope, Inter, Sora).
+- Language: English (default), French or Spanish.
+- Backup: export and import everything as JSON (audio files excluded).
+
+<p align="center"><img src="docs/themes.png" alt="The four colour themes"></p>
+
+Swipe left or right to move between the three tabs.
+
+## Project layout
+
+| Path | Contents |
+|---|---|
+| `assets/index.html` | The whole interface (HTML, CSS, JavaScript) |
+| `assets/fonts/` | Bundled fonts (SIL Open Font License, via Fontsource) |
+| `src/fr/day2day/journal/MainActivity.java` | WebView and native bridge: data file, microphone, audio playback, import and export |
+| `res/` | Icon (adaptive and legacy) and Android theme |
+| `tools/make_icon.py` | Generates the icons in `res/` (`pip install cairocffi`) |
+| `docs/` | Images for this README |
+| `build.sh` | Builds and signs the APK without Gradle |
+
+## Build
+
+On Debian or Ubuntu:
 
 ```sh
 sudo apt install default-jdk aapt apksigner zipalign dalvik-exchange android-sdk-platform-23
 ./build.sh
 ```
 
-L'APK signé se trouve dans `build/Day2Day.apk`.
+The signed APK is written to `build/Day2Day.apk`. It needs Android 7.0 or later.
 
-## Signature
+## Signing
 
-`build.sh` signe avec `release.keystore`, créé au premier build s'il n'existe pas. Le mot de passe se règle avec la variable `KEYSTORE_PASS`.
+`build.sh` signs with `release.keystore`, which it creates on the first build if it is missing. Set the password with the `KEYSTORE_PASS` environment variable.
 
-**Gardez ce fichier en lieu sûr et ne le publiez pas.** Android n'installe une mise à jour par-dessus l'ancienne version que si elle est signée avec la même clé. Avec une nouvelle clé, il faut désinstaller l'app, ce qui efface les données ; exportez une sauvegarde avant.
+**Keep this file safe and never publish it.** Android only installs an update over the previous version if both are signed with the same key. With a new key you have to uninstall the app first, which erases its data, so export a backup before.
 
-## Données
+## Data and privacy
 
-- Fiches, objectifs, notes et réglages : `data.json` dans le stockage privé de l'application.
-- Audios : fichiers `debrief_*` dans le même dossier.
-- L'export JSON contient tout sauf les audios.
-- Les captures d'écran de l'application sont bloquées.
+- Approaches, goals, notes and settings are stored in `data.json`, in the app's private storage.
+- Audio debriefs are `debrief_*` files in the same folder.
+- The app requests no Internet permission, and screenshots of it are blocked.
+- The JSON export contains everything except the audio files.
